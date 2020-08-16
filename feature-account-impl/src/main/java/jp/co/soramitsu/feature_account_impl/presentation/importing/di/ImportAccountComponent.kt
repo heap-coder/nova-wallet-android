@@ -5,6 +5,7 @@ import dagger.BindsInstance
 import dagger.Subcomponent
 import jp.co.soramitsu.common.di.scope.ScreenScope
 import jp.co.soramitsu.feature_account_impl.presentation.importing.ImportAccountFragment
+import jp.co.soramitsu.feature_account_impl.presentation.profile.di.di.ImportAccountModule
 
 @Subcomponent(
     modules = [
