@@ -26,7 +26,7 @@
         android:layout_marginTop="@dimen/x1"
         android:layout_marginEnd="16dp"
         android:textColor="@color/white"
-        app:layout_constraintEnd_toStartOf="@id/copyIcon"
+        app:layout_constraintEnd_toStartOf="@id/accountCopy"
         app:layout_constraintStart_toEndOf="@id/accountIcon"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Account Name" />
@@ -47,7 +47,7 @@
         tools:text="GybH55zsi5nAGybH55zsi5nAGybH55zsi5nAGybH55zsi5nA" />
 
     <ImageView
-        android:id="@+id/copyIcon"
+        android:id="@+id/accountCopy"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/x1"
