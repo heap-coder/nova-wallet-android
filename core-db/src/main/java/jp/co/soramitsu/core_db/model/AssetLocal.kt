@@ -24,35 +24,3 @@ class AssetLocal(
     val recentRateChange: BigDecimal?
 )
 
-class AssetConverters {
-
-    @TypeConverter
-    fun fromToken(token: Asset.Token): Int {
-        return token.ordinal
-    }
-
-    @TypeConverter
-    fun toToken(ordinal: Int): Asset.Token {
-        return Asset.Token.values()[ordinal]
-    }
-
-    @TypeConverter
-    fun fromBigDecimal(balance: BigDecimal?): String? {
-        return balance?.toString()
-    }
-
-    @TypeConverter
-    fun toBigDecimal(balance: String?): BigDecimal? {
-        return balance?.let { BigDecimal(it) }
-    }
-
-    @TypeConverter
-    fun fromBigInteger(balance: BigInteger): String {
-        return balance.toString()
-    }
-
-    @TypeConverter
-    fun toBigInteger(balance: String): BigInteger {
-        return BigInteger(balance)
-    }
-}
