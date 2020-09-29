@@ -16,7 +16,9 @@ import jp.co.soramitsu.feature_wallet_api.domain.interfaces.WalletInteractor
 import jp.co.soramitsu.feature_wallet_api.domain.model.Asset
 import jp.co.soramitsu.feature_wallet_impl.presentation.WalletRouter
 import jp.co.soramitsu.feature_wallet_impl.presentation.balance.list.model.BalanceModel
+import jp.co.soramitsu.feature_wallet_impl.presentation.balance.transactions.mixin.TransactionHistoryUi
 import jp.co.soramitsu.feature_wallet_impl.presentation.balance.transactions.mixin.TransferHistoryMixin
+import jp.co.soramitsu.feature_wallet_impl.presentation.model.AssetModel
 import jp.co.soramitsu.feature_wallet_impl.presentation.model.toUiModel
 
 // TODO use dp
@@ -27,7 +29,7 @@ class BalanceListViewModel(
     private val iconGenerator: IconGenerator,
     private val router: WalletRouter,
     private val transferHistoryMixin: TransferHistoryMixin
-) : BaseViewModel(), TransferHistoryMixin by transferHistoryMixin {
+) : BaseViewModel(), TransactionHistoryUi by transferHistoryMixin {
     private var transactionsRefreshed: Boolean = false
     private var balanceRefreshed: Boolean = false
 
@@ -42,11 +44,11 @@ class BalanceListViewModel(
     }
 
     init {
-        disposables += transferHistoryDisposable
+        disposables += transferHistoryMixin.transferHistoryDisposable
 
-        setTransactionErrorHandler(errorHandler)
+        transferHistoryMixin.setTransactionErrorHandler(errorHandler)
 
-        setTransactionSyncedInterceptor { transactionsRefreshFinished() }
+        transferHistoryMixin.setTransactionSyncedInterceptor { transactionsRefreshFinished() }
     }
 
     val userIconLiveData = getUserIcon().asLiveData { showError(it.message!!) }
@@ -85,8 +87,8 @@ class BalanceListViewModel(
         syncFirstTransactionsPage()
     }
 
-    fun assetClicked() {
-        // TODO
+    fun assetClicked(asset: AssetModel) {
+        router.openAssetDetails(asset.token)
     }
 
     private fun transactionsRefreshFinished() {
