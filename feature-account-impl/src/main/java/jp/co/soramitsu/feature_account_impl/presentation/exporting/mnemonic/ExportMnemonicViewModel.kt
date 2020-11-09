@@ -24,7 +24,7 @@ class ExportMnemonicViewModel(
     }
 
     val derivationPath = securityTypeLiveData.map {
-        (it as WithDerivationPath).derivationPath
+        (it as? WithDerivationPath)?.derivationPath
     }
 
     fun back() {
