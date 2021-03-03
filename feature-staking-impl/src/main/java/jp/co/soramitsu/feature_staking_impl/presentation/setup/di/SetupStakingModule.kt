@@ -19,6 +19,7 @@ import jp.co.soramitsu.feature_staking_impl.domain.setup.MaxFeeEstimator
 import jp.co.soramitsu.feature_staking_impl.domain.setup.validations.StakingValidationFailure
 import jp.co.soramitsu.feature_staking_impl.presentation.StakingRouter
 import jp.co.soramitsu.feature_staking_impl.presentation.common.StakingSharedState
+import jp.co.soramitsu.feature_staking_impl.presentation.common.fee.FeeLoaderMixin
 import jp.co.soramitsu.feature_staking_impl.presentation.setup.SetupStakingViewModel
 
 @Module(includes = [ViewModelModule::class])
@@ -36,7 +37,8 @@ class SetupStakingModule {
         maxFeeEstimator: MaxFeeEstimator,
         validationSystem: ValidationSystem<SetupStakingPayload, StakingValidationFailure>,
         appLinksProvider: AppLinksProvider,
-        stakingSharedState: StakingSharedState
+        stakingSharedState: StakingSharedState,
+        feeLoaderMixin: FeeLoaderMixin.Presentation
     ): ViewModel {
         return SetupStakingViewModel(
             router,
@@ -47,7 +49,8 @@ class SetupStakingModule {
             maxFeeEstimator,
             validationSystem,
             appLinksProvider,
-            stakingSharedState
+            stakingSharedState,
+            feeLoaderMixin
         )
     }
 
