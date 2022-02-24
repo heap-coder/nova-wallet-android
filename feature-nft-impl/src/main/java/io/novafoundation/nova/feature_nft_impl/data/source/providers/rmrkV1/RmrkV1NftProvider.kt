@@ -20,7 +20,7 @@ class RmrkV1NftProvider(
 
         val toSave = nfts.map {
             NftLocal(
-                identifier = identifier(chain.id, it.collectionId, it.instance),
+                identifier = identifier(chain.id, it.id),
                 metaId = metaAccount.id,
                 chainId = chain.id,
                 collectionId = it.collectionId,
@@ -30,14 +30,15 @@ class RmrkV1NftProvider(
                 label = null,
                 media = it.metadataImage,
                 price = it.price,
-                type = NftLocal.Type.RMRK1
+                type = NftLocal.Type.RMRK1,
+                wholeMetadataLoaded = true
             )
         }
 
-        nftDao.insertNfts(toSave)
+        nftDao.insertNftsDiff(NftLocal.Type.RMRK1, metaAccount.id, toSave)
     }
 
-    private fun identifier(chainId: ChainId, collectionId: String, instanceId: String): String {
-        return "$chainId-$collectionId-$instanceId"
+    private fun identifier(chainId: ChainId, id: String): String {
+        return "$chainId-$id"
     }
 }
