@@ -13,7 +13,7 @@ import io.novafoundation.nova.common.di.viewmodel.ViewModelModule
 import io.novafoundation.nova.common.resources.ResourceManager
 import io.novafoundation.nova.feature_staking_impl.data.StakingSharedState
 import io.novafoundation.nova.feature_staking_impl.domain.parachainStaking.common.recommendations.CollatorRecommendatorFactory
-import io.novafoundation.nova.feature_staking_impl.presentation.StakingRouter
+import io.novafoundation.nova.feature_staking_impl.presentation.ParachainStakingRouter
 import io.novafoundation.nova.feature_staking_impl.presentation.parachainStaking.collator.common.SelectCollatorInterScreenCommunicator
 import io.novafoundation.nova.feature_staking_impl.presentation.parachainStaking.collator.select.SelectCollatorViewModel
 import io.novafoundation.nova.feature_staking_impl.presentation.parachainStaking.collator.settings.SelectCollatorSettingsInterScreenCommunicator
@@ -26,7 +26,7 @@ class SelectCollatorModule {
     @IntoMap
     @ViewModelKey(SelectCollatorViewModel::class)
     fun provideViewModel(
-        router: StakingRouter,
+        router: ParachainStakingRouter,
         selectCollatorInterScreenCommunicator: SelectCollatorInterScreenCommunicator,
         selectCollatorSettingsInterScreenCommunicator: SelectCollatorSettingsInterScreenCommunicator,
         collatorRecommendatorFactory: CollatorRecommendatorFactory,
