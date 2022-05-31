@@ -1,7 +1,6 @@
 package io.novafoundation.nova.feature_staking_impl.presentation.parachainStaking.start.confirm
 
 import io.novafoundation.nova.common.address.AddressIconGenerator
-import io.novafoundation.nova.common.address.AddressModel
 import io.novafoundation.nova.common.base.BaseViewModel
 import io.novafoundation.nova.common.mixin.api.Retriable
 import io.novafoundation.nova.common.mixin.api.Validatable
@@ -23,6 +22,7 @@ import io.novafoundation.nova.feature_staking_impl.domain.parachainStaking.start
 import io.novafoundation.nova.feature_staking_impl.domain.parachainStaking.start.validations.StartParachainStakingValidationPayload
 import io.novafoundation.nova.feature_staking_impl.domain.parachainStaking.start.validations.StartParachainStakingValidationSystem
 import io.novafoundation.nova.feature_staking_impl.presentation.ParachainStakingRouter
+import io.novafoundation.nova.feature_staking_impl.presentation.common.collators.collatorAddressModel
 import io.novafoundation.nova.feature_staking_impl.presentation.parachainStaking.collator.details.parachain
 import io.novafoundation.nova.feature_staking_impl.presentation.parachainStaking.collator.select.model.mapCollatorParcelModelToCollator
 import io.novafoundation.nova.feature_staking_impl.presentation.parachainStaking.common.mappers.mapCollatorToDetailsParcelModel
@@ -34,7 +34,6 @@ import io.novafoundation.nova.feature_wallet_api.domain.AssetUseCase
 import io.novafoundation.nova.feature_wallet_api.domain.model.planksFromAmount
 import io.novafoundation.nova.feature_wallet_api.presentation.mixin.fee.FeeLoaderMixin
 import io.novafoundation.nova.feature_wallet_api.presentation.model.mapAmountToAmountModel
-import io.novafoundation.nova.runtime.ext.addressOf
 import io.novafoundation.nova.runtime.state.SingleAssetSharedState
 import io.novafoundation.nova.runtime.state.chain
 import jp.co.soramitsu.fearless_utils.extensions.fromHex
@@ -111,7 +110,7 @@ class ConfirmStartParachainStakingViewModel(
         .shareInBackground()
 
     val collatorAddressModel = flowOf {
-        createCollatorAddressModel()
+        addressIconGenerator.collatorAddressModel(collator(), selectedAssetState.chain())
     }.shareInBackground()
 
     private val _showNextProgress = MutableStateFlow(false)
@@ -187,16 +186,6 @@ class ConfirmStartParachainStakingViewModel(
             }
 
         _showNextProgress.value = false
-    }
-
-    private suspend fun createCollatorAddressModel(): AddressModel {
-        val chain = selectedAssetState.chain()
-
-        return addressIconGenerator.createAccountAddressModel(
-            chain = chain,
-            address = chain.addressOf(collator().accountIdHex.fromHex()),
-            name = collator().identity?.display
-        )
     }
 
     private fun requireFee(block: (BigDecimal) -> Unit) = feeLoaderMixin.requireFee(
