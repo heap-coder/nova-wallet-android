@@ -18,7 +18,6 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-            android:id="@+id/itemCrowdloanGroupStatus"
             style="@style/TextAppearance.NovaFoundation.SemiBold.Title3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -26,7 +25,6 @@
             android:text="@string/crowdloan_active_section" />
 
         <TextView
-            android:id="@+id/itemCrowdloanGroupCounter"
             style="@style/TextAppearance.NovaFoundation.SemiBold.Footnote"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
