@@ -12,5 +12,7 @@ class ReferendaPreviewResponse(
         @SerializedName("onchain_link") val onChainLink: OnChainLink
     )
 
-    class OnChainLink(@SerializedName("onchain_referendum_id") val onChainReferendumId: BigInteger)
+    class OnChainLink(
+        @SerializedName("onchain_referendum_id") val onChainReferendumId: BigInteger,
+    )
 }
