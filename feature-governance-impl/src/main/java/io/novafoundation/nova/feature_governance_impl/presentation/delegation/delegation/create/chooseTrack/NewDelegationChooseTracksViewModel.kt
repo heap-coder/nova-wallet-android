@@ -29,15 +29,17 @@ class NewDelegationChooseTracksViewModel(
     chooseTrackDataFlow = interactor.chooseTrackDataFlowFor(payload)
 ) {
 
-    override fun nextClicked(trackIds: List<BigInteger>) {
-        val nextPayload = NewDelegationChooseAmountPayload(payload.delegateId, trackIds, isEditMode = payload.isEditMode)
-        router.openNewDelegationChooseAmount(nextPayload)
-    }
-
     override val title: Flow<String> = flowOf {
         val titleRes = if (payload.isEditMode) R.string.select_delegation_tracks_edit_title else R.string.select_delegation_tracks_add_title
         resourceManager.getString(titleRes)
     }.shareInBackground()
+
+    override val showDescription = true
+
+    override fun nextClicked(trackIds: List<BigInteger>) {
+        val nextPayload = NewDelegationChooseAmountPayload(payload.delegateId, trackIds, isEditMode = payload.isEditMode)
+        router.openNewDelegationChooseAmount(nextPayload)
+    }
 }
 
 private fun ChooseTrackInteractor.chooseTrackDataFlowFor(payload: NewDelegationChooseTracksPayload): Flow<ChooseTrackData> {
