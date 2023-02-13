@@ -198,7 +198,7 @@ class NewDelegationConfirmViewModel(
 
         result.onSuccess {
             showMessage(resourceManager.getString(R.string.common_transaction_submitted))
-            router.finishDelegateFlow()
+            router.backToYourDelegations()
         }
             .onFailure(::showError)
 
