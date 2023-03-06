@@ -5,11 +5,21 @@ import io.novafoundation.nova.feature_ledger_impl.presentation.account.common.se
 import io.novafoundation.nova.feature_ledger_impl.presentation.account.common.selectLedger.stateMachine.SelectLedgerEvent.BluetoothEnabled
 import io.novafoundation.nova.feature_ledger_impl.presentation.account.common.selectLedger.stateMachine.SideEffect
 
-class NoBluetoothState() : SelectLedgerState() {
+class NoBluetoothState : SelectLedgerState() {
 
     override suspend fun StateMachine.Transition<SelectLedgerState, SideEffect>.performTransition(event: SelectLedgerEvent) {
         when (event) {
-            is BluetoothEnabled -> startDiscovery()
+            is BluetoothEnabled -> {
+                if (event.isLocationEnabled) {
+                    startDiscovery()
+                } else {
+                    locationDisabled()
+                }
+            }
+
+            is SelectLedgerEvent.LocationDisabled -> {
+                locationDisabled()
+            }
 
             else -> {}
         }
