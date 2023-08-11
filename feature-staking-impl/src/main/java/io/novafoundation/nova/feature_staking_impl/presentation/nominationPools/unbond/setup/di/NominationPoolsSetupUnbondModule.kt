@@ -10,7 +10,6 @@ import io.novafoundation.nova.common.di.viewmodel.ViewModelKey
 import io.novafoundation.nova.common.di.viewmodel.ViewModelModule
 import io.novafoundation.nova.common.resources.ResourceManager
 import io.novafoundation.nova.common.validation.ValidationExecutor
-import io.novafoundation.nova.feature_staking_impl.domain.nominationPools.common.NominationPoolMemberUseCase
 import io.novafoundation.nova.feature_staking_impl.domain.nominationPools.unbond.NominationPoolsUnbondInteractor
 import io.novafoundation.nova.feature_staking_impl.domain.nominationPools.unbond.validations.NominationPoolsUnbondValidationSystem
 import io.novafoundation.nova.feature_staking_impl.presentation.NominationPoolsRouter
@@ -34,7 +33,6 @@ class NominationPoolsSetupUnbondModule {
         validationExecutor: ValidationExecutor,
         validationSystem: NominationPoolsUnbondValidationSystem,
         feeLoaderMixinFactory: FeeLoaderMixin.Factory,
-        poolMemberUseCase: NominationPoolMemberUseCase,
         assetUseCase: AssetUseCase,
         hintsFactory: NominationPoolsUnbondHintsFactory,
         amountChooserMixinFactory: AmountChooserMixin.Factory,
@@ -46,7 +44,6 @@ class NominationPoolsSetupUnbondModule {
             validationExecutor = validationExecutor,
             validationSystem = validationSystem,
             feeLoaderMixinFactory = feeLoaderMixinFactory,
-            poolMemberUseCase = poolMemberUseCase,
             assetUseCase = assetUseCase,
             hintsFactory = hintsFactory,
             amountChooserMixinFactory = amountChooserMixinFactory
