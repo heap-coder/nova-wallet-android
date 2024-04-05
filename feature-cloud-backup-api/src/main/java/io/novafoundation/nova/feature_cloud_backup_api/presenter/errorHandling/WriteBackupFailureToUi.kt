@@ -4,7 +4,6 @@ import io.novafoundation.nova.common.base.TitleAndMessage
 
 import io.novafoundation.nova.common.resources.ResourceManager
 import io.novafoundation.nova.feature_cloud_backup_api.domain.model.errors.CloudBackupUnknownError
-import io.novafoundation.nova.feature_cloud_backup_api.presenter.errorHandling.handleCloudBackupUnknownError
 
 fun mapWriteBackupFailureToUi(
     resourceManager: ResourceManager,
