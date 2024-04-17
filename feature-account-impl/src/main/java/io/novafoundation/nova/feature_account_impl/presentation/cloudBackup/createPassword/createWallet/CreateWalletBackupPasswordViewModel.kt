@@ -24,21 +24,15 @@ class CreateWalletBackupPasswordViewModel(
     actionBottomSheetLauncher
 ) {
 
-    override fun continueClicked() {
-        launch {
-            showProgress(true)
-            val password = passwordFlow.value
-            interactor.createAndBackupAccount(payload.walletName, password)
-                .onSuccess {
-                    continueBasedOnCodeStatus()
-                }.onFailure { throwable ->
-                    // TODO Antony: Handle CannotApplyNonDestructiveDiff
-                    val titleAndMessage = mapWriteBackupFailureToUi(resourceManager, throwable)
-                    titleAndMessage?.let { showError(it) }
-                }
-
-            showProgress(false)
-        }
+    override suspend fun internalContinueClicked(password: String) {
+        interactor.createAndBackupAccount(payload.walletName, password)
+            .onSuccess {
+                continueBasedOnCodeStatus()
+            }.onFailure { throwable ->
+                // TODO Antony: Handle CannotApplyNonDestructiveDiff
+                val titleAndMessage = mapWriteBackupFailureToUi(resourceManager, throwable)
+                titleAndMessage?.let { showError(it) }
+            }
     }
 
     private suspend fun continueBasedOnCodeStatus() {
