@@ -11,7 +11,7 @@ import io.novafoundation.nova.common.utils.toggle
 import io.novafoundation.nova.common.view.bottomSheet.action.ActionBottomSheetLauncher
 import io.novafoundation.nova.feature_account_api.domain.interfaces.AccountInteractor
 import io.novafoundation.nova.feature_account_impl.R
-import io.novafoundation.nova.feature_account_impl.domain.cloudBackup.enterPassword.RestoreCloudBackupInteractor
+import io.novafoundation.nova.feature_account_impl.domain.cloudBackup.enterPassword.EnterCloudBackupInteractor
 import io.novafoundation.nova.feature_account_impl.presentation.AccountRouter
 import io.novafoundation.nova.feature_cloud_backup_api.presenter.action.launchBackupLostPasswordAction
 import io.novafoundation.nova.feature_cloud_backup_api.presenter.action.launchCorruptedBackupFoundAction
@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
 class RestoreCloudBackupViewModel(
     private val router: AccountRouter,
     private val resourceManager: ResourceManager,
-    private val interactor: RestoreCloudBackupInteractor,
+    private val interactor: EnterCloudBackupInteractor,
     private val actionBottomSheetLauncher: ActionBottomSheetLauncher,
     private val accountInteractor: AccountInteractor,
     private val actionAwaitableMixinFactory: ActionAwaitableMixin.Factory,
