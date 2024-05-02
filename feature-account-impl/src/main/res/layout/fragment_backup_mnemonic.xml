@@ -50,80 +50,29 @@
                 android:layout_marginTop="24dp"
                 app:showRevealContainer="true" />
 
-            <FrameLayout
+            <io.novafoundation.nova.common.view.WarningCheckBox
+                android:id="@+id/backupMnemonicCondition1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="24dp"
-                android:addStatesFromChildren="true"
-                android:background="@drawable/secondary_container_ripple_background"
-                android:paddingVertical="12dp"
-                android:paddingStart="10dp"
-                android:paddingEnd="12dp">
+                android:layout_marginTop="16dp"
+                tools:text="@string/backup_mnemonic_condition_1" />
 
-                <com.google.android.material.checkbox.MaterialCheckBox
-                    android:id="@+id/backupMnemonicCondition1"
-                    style="@style/Widget.Nova.Checkbox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="top"
-                    android:paddingStart="10dp"
-                    android:paddingTop="2dp"
-                    android:textAppearance="@style/TextAppearance.NovaFoundation.Regular.SubHeadline"
-                    android:textColor="@color/text_secondary"
-                    tools:text="@string/backup_mnemonic_condition_1" />
-
-            </FrameLayout>
-
-            <FrameLayout
+            <io.novafoundation.nova.common.view.WarningCheckBox
+                android:id="@+id/backupMnemonicCondition2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="8dp"
-                android:addStatesFromChildren="true"
-                android:background="@drawable/secondary_container_ripple_background"
-                android:paddingVertical="12dp"
-                android:paddingStart="10dp"
-                android:paddingEnd="12dp">
+                android:layout_marginTop="16dp"
+                tools:text="@string/backup_mnemonic_condition_2" />
 
-                <com.google.android.material.checkbox.MaterialCheckBox
-                    android:id="@+id/backupMnemonicCondition2"
-                    style="@style/Widget.Nova.Checkbox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="top"
-                    android:paddingStart="10dp"
-                    android:paddingTop="2dp"
-                    android:textAppearance="@style/TextAppearance.NovaFoundation.Regular.SubHeadline"
-                    android:textColor="@color/text_secondary"
-                    tools:text="@string/backup_mnemonic_condition_2" />
-
-            </FrameLayout>
-
-            <FrameLayout
+            <io.novafoundation.nova.common.view.WarningCheckBox
+                android:id="@+id/backupMnemonicCondition3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="8dp"
-                android:addStatesFromChildren="true"
-                android:background="@drawable/secondary_container_ripple_background"
-                android:paddingVertical="12dp"
-                android:paddingStart="10dp"
-                android:paddingEnd="12dp">
-
-                <com.google.android.material.checkbox.MaterialCheckBox
-                    android:id="@+id/backupMnemonicCondition3"
-                    style="@style/Widget.Nova.Checkbox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="top"
-                    android:paddingStart="10dp"
-                    android:paddingTop="2dp"
-                    android:textAppearance="@style/TextAppearance.NovaFoundation.Regular.SubHeadline"
-                    android:textColor="@color/text_secondary"
-                    tools:text="@string/backup_mnemonic_condition_3" />
-
-            </FrameLayout>
+                android:layout_marginTop="16dp"
+                tools:text="@string/backup_mnemonic_condition_3" />
 
         </LinearLayout>
 
