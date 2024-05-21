@@ -13,7 +13,7 @@
 
         <action
             android:id="@+id/action_welcomeFragment_to_startCreateWallet"
-            app:destination="@id/startCreateWalletFragment"
+            app:destination="@id/create_wallet_nav_graph"
             app:enterAnim="@anim/fragment_open_enter"
             app:exitAnim="@anim/fragment_open_exit"
             app:popEnterAnim="@anim/fragment_close_enter"
@@ -29,84 +29,11 @@
 
         <action
             android:id="@+id/action_welcomeFragment_to_importWalletOptionsFragment"
-            app:destination="@id/importWalletOptionsFragment"
+            app:destination="@id/import_wallet_options_nav_graph"
             app:enterAnim="@anim/fragment_open_enter"
             app:exitAnim="@anim/fragment_open_exit"
             app:popEnterAnim="@anim/fragment_close_enter"
             app:popExitAnim="@anim/fragment_close_exit" />
-    </fragment>
-
-
-    <fragment
-        android:id="@+id/startCreateWalletFragment"
-        android:name="io.novafoundation.nova.feature_account_impl.presentation.startCreateWallet.StartCreateWalletFragment"
-        android:label="StartCreateWalletFragment"
-        tools:layout="@layout/fragment_create_wallet_name">
-
-        <action
-            android:id="@+id/action_startCreateWalletFragment_to_mnemonic_nav_graph"
-            app:destination="@id/mnemonic_nav_graph"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit" />
-
-        <action
-            android:id="@+id/action_startCreateWalletFragment_to_createCloudBackupPasswordFragment"
-            app:destination="@id/createCloudBackupPasswordFragment"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit" />
-
-        <action
-            android:id="@+id/action_startCreateWalletFragment_to_resotreCloudBackupFragment"
-            app:destination="@id/restoreCloudBackupFragment"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit" />
-
-    </fragment>
-
-    <fragment
-        android:id="@+id/importWalletOptionsFragment"
-        android:name="io.novafoundation.nova.feature_onboarding_impl.presentation.importChooser.ImportWalletOptionsFragment"
-        android:label="ImportWalletOptionsFragment"
-        tools:layout="@layout/fragment_import_wallet_options">
-
-        <action
-            android:id="@+id/action_importWalletOptionsFragment_to_createWatchWalletFragment"
-            app:destination="@id/createWatchWalletFragment"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit" />
-
-        <action
-            android:id="@+id/action_importWalletOptionsFragment_to_import_parity_signer_graph"
-            app:destination="@id/import_parity_signer_graph"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit" />
-
-        <action
-            android:id="@+id/action_importWalletOptionsFragment_to_import_ledger_graph"
-            app:destination="@id/import_ledger_graph"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit" />
-
-        <action
-            android:id="@+id/action_importWalletOptionsFragment_to_restoreCloudBackup"
-            app:destination="@id/restoreCloudBackupFragment"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit" />
-
     </fragment>
 
     <fragment
@@ -126,43 +53,11 @@
             app:popUpToInclusive="true" />
     </fragment>
 
-    <fragment
-        android:id="@+id/createCloudBackupPasswordFragment"
-        android:name="io.novafoundation.nova.feature_account_impl.presentation.cloudBackup.createPassword.createWallet.CreateWalletBackupPasswordFragment"
-        android:label="CreateCloudBackupPasswordFragment"
-        tools:layout="@layout/fragment_create_cloud_backup_password">
-
-        <action
-            android:id="@+id/action_createCloudBackupPasswordFragment_to_pincodeFragment"
-            app:destination="@id/pincodeFragment"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit"
-            app:popUpTo="@id/welcomeFragment"
-            app:popUpToInclusive="true" />
-    </fragment>
-
-    <fragment
-        android:id="@+id/restoreCloudBackupFragment"
-        android:name="io.novafoundation.nova.feature_account_impl.presentation.cloudBackup.enterPassword.restoreBackup.RestoreCloudBackupFragment"
-        android:label="RestoreCloudBackupFragment"
-        tools:layout="@layout/fragment_restore_cloud_backup">
-
-        <action
-            android:id="@+id/action_restoreCloudBackupFragment_to_pincodeFragment"
-            app:destination="@id/pincodeFragment"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit"
-            app:popUpTo="@id/welcomeFragment"
-            app:popUpToInclusive="true" />
-    </fragment>
-
     <include app:graph="@navigation/mnemonic_nav_graph" />
-    <include app:graph="@navigation/import_nav_graph" />
     <include app:graph="@navigation/import_parity_signer_graph" />
     <include app:graph="@navigation/import_ledger_graph" />
+    <include app:graph="@navigation/create_wallet_nav_graph" />
+    <include app:graph="@navigation/restore_cloud_backup_nav_graph" />
+    <include app:graph="@navigation/import_wallet_options_nav_graph" />
 
 </navigation>
