@@ -71,7 +71,7 @@ fun mapRemoteChainToLocal(
             parentId = parentId,
             name = name,
             types = types,
-            icon = icon,
+            icon = icon ?: "", // We put empty string to avoid nulls in the database
             prefix = addressPrefix,
             isEthereumBased = ETHEREUM_OPTION in optionsOrEmpty,
             isTestNet = TESTNET_OPTION in optionsOrEmpty,
