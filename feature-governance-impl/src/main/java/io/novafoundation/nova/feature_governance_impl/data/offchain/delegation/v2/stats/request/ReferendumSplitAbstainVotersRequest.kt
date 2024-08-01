@@ -5,9 +5,12 @@ import java.math.BigInteger
 class ReferendumSplitAbstainVotersRequest(referendumId: BigInteger) {
     val query = """
         query {
-            castingVotings(filter:{referendumId:{equalTo:"$referendumId"}, splitAbstainVote: {isNull: false}}) {
-                nodes {
-                    splitAbstainVote
+            referendum(id:"$referendumId") {
+                trackId
+                castingVotings(filter: {splitAbstainVote: {isNull: false}}) {
+                    nodes {
+                        splitAbstainVote
+                    }
                 }
             }
         }
