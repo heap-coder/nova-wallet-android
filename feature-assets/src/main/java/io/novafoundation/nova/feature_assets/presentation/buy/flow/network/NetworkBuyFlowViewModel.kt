@@ -28,7 +28,7 @@ class NetworkBuyFlowViewModel(
     buyMixinFactory: BuyMixin.Factory,
     resourceManager: ResourceManager,
     networkFlowPayload: NetworkFlowPayload,
-    private val chainRegistry: ChainRegistry
+    chainRegistry: ChainRegistry
 ) : NetworkFlowViewModel(
     interactor,
     router,
@@ -36,7 +36,8 @@ class NetworkBuyFlowViewModel(
     accountUseCase,
     externalBalancesInteractor,
     resourceManager,
-    networkFlowPayload
+    networkFlowPayload,
+    chainRegistry
 ) {
 
     val buyMixin = buyMixinFactory.create(scope = this)
